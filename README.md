@@ -1,61 +1,59 @@
-# Assignment #5 - Dockerize a Recipe Sharing Application
+# Assignment #7 - CI/CD Pipelines
 
-A full-stack recipe sharing application with React frontend and Node.js backend.
+Unit 10: CI/CD Pipeline Resources for Recipe Sharing Application
+This repository contains the test files and GitHub Actions workflow needed for Unit 10's CI/CD pipeline assignment.
 
-## Your Assignment
-Your task is to containerize this application using Docker and Docker Compose. You'll need to create:
-1. `frontend/Dockerfile` - To containerize the React app
-2. `backend/Dockerfile` - To containerize the Node.js API
-3. `docker-compose.yml` - To orchestrate both services
-
-Once completed, users should be able to run the entire application with a single command: `docker-compose up`.
-
-Good luck! 🚀
-
-## Local Development Setup
-
-### Prerequisites
-- Node.js 16 or higher
-- npm
-
-### Running the Application Locally
-
-1. **Start the Backend:**
-```bash
+What's Included
+Test Suite Files
+backend/tests/api.test.js - API endpoint tests for all CRUD operations
+Updated backend/package.json - Includes Jest and Supertest dependencies
+Updated backend/server.js - Modified for testing with in-memory storage and module exports
+frontend/src/test/App.test.jsx - Utility function and API integration tests
+Updated frontend/package.json - Includes Vitest testing dependencies
+Updated frontend/vite.config.js - Configured for testing environment
+GitHub Actions Workflow
+.github/workflows/deploy.yml - Complete CI/CD pipeline configuration for your Recipe Sharing app
+Installation Instructions
+Copy the test files to your Recipe Sharing Application repository
+Copy the GitHub Actions workflow to .github/workflows/deploy.yml in your repository
+Install backend dependencies:
 cd backend
-npm install
-npm start
-```
-Backend will run on `http://localhost:5000`. You can preview all recipes at `http://localhost:5000/api/recipes`.
-
-2. **Start the Frontend (in a new terminal)**:
-```bash
+npm instal
+Install frontend dependencies:
 cd frontend
 npm install
-npm run dev
-```
-Frontend will run on `http://localhost:3000` (or the next available port).
+Running Tests Locally
+Backend tests:
 
-3. **Test the Application**:
-    - Visit the URL shown in your terminal (Usually `http://localhost:3000`)
-    - You should see sample recipes loaded
-    - Try adding a new recipe using the form
-    - Refresh the page to verify the recipe is still listed
-    - You can also see recipes by visiting or refreshing `http://localhost:5000/api/recipes`
+cd backend
+npm test
+Frontend tests:
 
-Recipes are stored in SQLite. When using Docker Compose, the database is persisted in the `recipe-data` volume.
+cd frontend
+npm test
+What the Tests Cover
+Backend Tests
+✅ GET /api/recipes - Retrieve all recipes
+✅ POST /api/recipes - Create new recipe
+✅ GET /api/recipes/:id - Get specific recipe
+✅ DELETE /api/recipes/:id - Delete recipe
+✅ GET /api/health - Health check endpoint
+✅ Input validation and error handling
+Frontend Tests
+✅ Recipe data validation functions
+✅ Cooking time formatting utilities
+✅ API URL construction
+✅ Error handling for network failures
+GitHub Actions Workflow
+The provided deploy.yml workflow automatically:
 
-## API Endpoints
-- `GET /api/recipes` - Get all recipes
-- `GET /api/recipes/:id` - Get single recipe
-- `POST /api/recipes` - Create new recipe
-- `DELETE /api/recipes/:id` - Delete recipe
-- `GET /api/health` - Health check
-
-## Project Structure
-```bash
-recipe-app/
-├── frontend/       # React application (Vite)
-├── backend/        # Node.js/Express API
-└── README.md       # This file
-```
+Runs tests on every push to main branch
+Builds Docker images if tests pass
+Deploys to Google Cloud Run if build succeeds
+Prevents deployment if any step fails
+Important Notes
+Test files are designed to work with your existing Recipe Sharing Application structure
+Backend tests use in-memory storage instead of database for testing reliability
+GitHub Actions workflow is pre-configured - just copy and configure your secrets
+All tests should pass locally before setting up your CI/CD pipeline
+The workflow automatically deploys when tests pass
