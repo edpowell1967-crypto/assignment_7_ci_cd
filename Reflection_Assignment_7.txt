@@ -1,0 +1,15 @@
+1. How does automated testing in your CI/CD pipeline improve software reliability compared to manual testing and deployment?
+
+Automated testing improves software reliability because tests run automatically every time code is pushed to GitHub. This helps find problems before the application is deployed. Manual testing can take more time, and developers may accidentally miss bugs. Automated tests check the same features every time, which makes the process more reliable and consistent.
+
+2. What specific benefits did you observe when the pipeline caught a failing test before deployment?
+
+When the pipeline found a failing test, it stopped the deployment automatically. This prevented broken code from being released. I intentionally changed a test to fail and saw that GitHub Actions immediately stopped the workflow. This helped me find the problem quickly and fix it before the application was updated. It showed how CI/CD pipelines help protect production systems.
+
+3. Compare GitHub Actions and Jenkins. What are the key advantages and limitations of each platform? When might you choose one over the other?
+
+GitHub Actions is easy to set up and works directly with GitHub repositories. It is a good choice for smaller projects and beginner developers. Jenkins is more flexible and has many plugins, but it is more difficult to set up and maintain. For this project, I would choose GitHub Actions because it was simple to use and worked well with GitHub and Google Cloud. Jenkins would be a better choice for some larger or more complex environments.
+
+4. How might this automation approach scale for larger development teams working on the same application?
+
+This automation approach can support larger teams because every code change is tested automatically. Developers can find problems earlier and fix them before deployment. Automated testing also reduces manual work and helps team members work together more efficiently. As projects become larger, CI/CD pipelines make it easier to release updates while maintaining software quality. Automation helps teams save time and reduces the chance of human errors.
